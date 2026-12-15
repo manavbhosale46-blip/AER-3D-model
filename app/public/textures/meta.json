@@ -1,0 +1,57 @@
+{
+ "laminate_floor_02": {
+  "dimensions": [
+   1699.9999284744263,
+   1700.0000476837158
+  ],
+  "files": {
+   "diff": 721641,
+   "nor": 515725,
+   "rough": 560815
+  }
+ },
+ "smooth_concrete_floor": {
+  "dimensions": [
+   2000,
+   2000
+  ],
+  "files": {
+   "diff": 861674,
+   "nor": 529251,
+   "rough": 488628
+  }
+ },
+ "rough_linen": {
+  "dimensions": [
+   270.7081392676629,
+   271.29998803138733
+  ],
+  "files": {
+   "diff": 835801,
+   "nor": 916843,
+   "rough": 1083725
+  }
+ },
+ "black_oak_veneer": {
+  "dimensions": [
+   1000,
+   1000
+  ],
+  "files": {
+   "diff": 580236,
+   "nor": 390277,
+   "rough": 565446
+  }
+ },
+ "oak_veneer_01": {
+  "dimensions": [
+   1830.0000429153442,
+   1830.0000429153442
+  ],
+  "files": {
+   "diff": 641756,
+   "nor": 484844,
+   "rough": 865194
+  }
+ }
+}

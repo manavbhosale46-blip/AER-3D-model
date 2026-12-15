@@ -1,0 +1,144 @@
+/* Ram + Sai digital twin: quiet charcoal glass, champagne accent, Montserrat. One accent colour, hairline rules,
+   no decoration that does not carry information. */
+:root {
+  --ink: #f3efe8; --mute: #9b958c; --faint: #6d6861;
+  --gold: #c8a96a; --gold-2: #e2cb98; --gold-a: rgba(200, 169, 106, .14);
+  --glass: rgba(18, 18, 20, .66); --glass-2: rgba(18, 18, 20, .82);
+  --line: rgba(255, 255, 255, .08); --line-2: rgba(255, 255, 255, .14);
+  --r: 6px; --blur: blur(18px) saturate(1.15);
+  --sans: 'Montserrat', 'Segoe UI', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body, #root, .app { margin: 0; height: 100%; width: 100%; background: #0c0c0d; overflow: hidden;
+  font-family: var(--sans); font-weight: 400; color: var(--ink); -webkit-font-smoothing: antialiased; }
+.app canvas { display: block; }
+
+/* ---------------------------------------------------------------- panel */
+.panel { position: absolute; top: 18px; left: 18px; bottom: 18px; width: 288px; overflow-y: auto; padding: 22px 20px 18px;
+  background: var(--glass); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+  border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 18px 50px rgba(0, 0, 0, .28); }
+.panel::-webkit-scrollbar { width: 4px } .panel::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .12); border-radius: 2px }
+.eyebrow { font-size: 9.5px; font-weight: 500; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); }
+h1 { font-size: 22px; font-weight: 300; margin: 10px 0 2px; letter-spacing: .02em; line-height: 1.2 }
+h1 span { color: var(--mute); font-weight: 300 }
+h2 { font-size: 9.5px; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--mute); margin: 0 0 10px }
+section { padding: 16px 0 2px; border-top: 1px solid var(--line); margin-top: 16px; }
+.panel .fine { margin: 18px 0 0; font-size: 9.5px; line-height: 1.5; color: var(--faint); letter-spacing: .02em }
+
+/* ---------------------------------------------------------------- controls */
+button { font: inherit; font-size: 11.5px; letter-spacing: .02em; color: var(--ink); background: transparent; border: 1px solid var(--line);
+  border-radius: 4px; padding: 7px 9px; cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
+button:hover { background: rgba(255, 255, 255, .05); border-color: var(--line-2) }
+button.on { background: var(--gold-a); border-color: rgba(200, 169, 106, .55); color: var(--gold-2) }
+button:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px }
+.seg { display: flex; gap: 4px; margin-top: 6px } .seg button { flex: 1 }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; } .grid button { text-align: left }
+.row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; font-size: 11.5px; color: #d6d0c7; align-items: center }
+.row input { accent-color: var(--gold) }
+select { font: inherit; font-size: 11.5px; background: #19191b; color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 5px }
+.slider { display: grid; grid-template-columns: 70px 1fr; gap: 2px 8px; align-items: center; font-size: 11px; color: var(--mute); margin-top: 12px }
+.slider b { grid-column: 2; color: var(--ink); font-weight: 500; font-size: 11px }
+.slider input { accent-color: var(--gold); width: 100% }
+
+.cta { display: grid; gap: 6px; margin-top: 20px; }
+button.primary { padding: 11px 14px; font-size: 11px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; text-align: left;
+  background: var(--gold); border: 1px solid var(--gold); color: #17140f; }
+button.primary:hover { background: var(--gold-2); border-color: var(--gold-2) }
+button.primary.alt { background: transparent; border-color: rgba(200, 169, 106, .45); color: var(--ink) }
+button.primary.alt:hover { background: var(--gold-a); border-color: var(--gold) }
+
+/* ---------------------------------------------------------------- floors and sections */
+.levels { margin-top: 12px; max-height: 230px; overflow-y: auto; border: 1px solid var(--line); border-radius: 4px; }
+.lv { display: grid; grid-template-columns: 1fr 58px 62px; gap: 6px; align-items: center; padding: 5px 8px; font-size: 11px; border-bottom: 1px solid rgba(255, 255, 255, .04) }
+.lv .fl { color: var(--mute); font-variant-numeric: tabular-nums; text-align: right }
+.lv button { padding: 2px 6px; font-size: 10.5px }
+.lv.sel { background: var(--gold-a) }
+.lv.refuge .nm, .lv.amenity_edeck .nm, .lv.terrace .nm { color: var(--gold-2) } .lv.services .nm { color: var(--mute) }
+.lv .nm small.mix { display: block; color: var(--mute); font-size: 9.5px; margin-top: 1px }
+small.mix.tot { display: block; color: var(--mute); font-size: 10px; margin: 8px 0 2px }
+.tour { margin-bottom: 12px } .tour .tg { font-size: 10px; color: var(--faint); letter-spacing: .08em; margin: 2px 0 6px }
+details.adv { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 14px; }
+details.adv summary { cursor: pointer; font-size: 9.5px; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--mute); margin-bottom: 8px; list-style: none }
+details.adv summary::after { content: ' +'; color: var(--gold) } details.adv[open] summary::after { content: ' –' }
+
+/* ---------------------------------------------------------------- top right */
+.topbar { position: absolute; top: 18px; right: 18px; display: flex; gap: 0; background: var(--glass); backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden }
+.topbar button { border: 0; border-radius: 0; padding: 9px 14px; font-size: 10px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: #d9d3ca }
+.topbar button + button { border-left: 1px solid var(--line) }
+.topbar button:hover { color: var(--gold-2); background: rgba(255, 255, 255, .04) }
+
+/* ---------------------------------------------------------------- cards */
+.card { position: absolute; right: 18px; bottom: 18px; width: 280px; padding: 16px 18px; background: var(--glass); backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur); border: 1px solid var(--line); border-radius: var(--r); }
+.card h3 { margin: 6px 0 10px; font-size: 16px; font-weight: 400; letter-spacing: .02em }
+.card dl { display: grid; grid-template-columns: 100px 1fr; gap: 5px 8px; margin: 0; font-size: 11.5px }
+.card dt { color: var(--mute) } .card dd { margin: 0 }
+.card.stop p { margin: 0 0 6px; font-size: 11.5px; color: #d6d0c7; line-height: 1.55 } .card.stop .hint, .card .hint { color: var(--faint); font-size: 10.5px; margin: 8px 0 0 }
+.card .flats { margin-top: 12px }
+.card .flats table { width: 100%; border-collapse: collapse; font-size: 11px; font-variant-numeric: tabular-nums; margin-top: 6px }
+.card .flats th { text-align: left; color: var(--mute); font-weight: 500; padding: 3px 4px; border-bottom: 1px solid var(--line-2) }
+.card .flats td { padding: 3px 4px; border-bottom: 1px solid rgba(255, 255, 255, .04) }
+
+/* ---------------------------------------------------------------- bottom huds (tour, walk, drive) */
+.fade { position: absolute; inset: 0; background: #000; pointer-events: none; transition: opacity .35s ease; }
+.hud { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; padding: 9px 14px;
+  background: var(--glass); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); border: 1px solid var(--line); border-radius: var(--r); }
+.tourhud { bottom: 18px } .tourhud .cnt { font-size: 11px; color: var(--mute); font-variant-numeric: tabular-nums; margin-right: 6px; letter-spacing: .08em }
+.walkhud, .drivehud { bottom: 18px; flex-direction: column; gap: 3px; pointer-events: none; left: calc(50% + 153px); align-items: center; text-align: center }
+.walkhud .where, .drivehud .where { font-size: 12px; font-weight: 500; letter-spacing: .08em }
+.walkhud .keys, .drivehud .keys { font-size: 10px; color: var(--mute); letter-spacing: .03em }
+.app:has(.walkhud)::after { content: ''; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%;
+  background: rgba(255, 255, 255, .8); box-shadow: 0 0 0 1px rgba(0, 0, 0, .3); pointer-events: none; }
+.drivehud { min-width: 340px }
+.drivehud .where { display: flex; justify-content: space-between; gap: 18px; width: 100% }
+.drivehud .kmh { font-variant-numeric: tabular-nums; color: var(--mute) }
+.drivehud .cap { font-size: 11.5px; color: var(--gold-2) }
+.drivehud .bar { height: 2px; width: 100%; background: rgba(255, 255, 255, .12); overflow: hidden; margin-top: 4px }
+.drivehud .bar i { display: block; height: 100%; background: var(--gold) }
+
+/* ---------------------------------------------------------------- tour titles */
+.walk-title { position: absolute; left: 56px; bottom: 64px; pointer-events: none; text-shadow: 0 2px 16px rgba(0, 0, 0, .45); }
+.walk-title .wt-main { font-size: 30px; font-weight: 300; letter-spacing: .04em; color: #fff; }
+.walk-title .wt-sub { margin-top: 6px; font-size: 11px; font-weight: 500; letter-spacing: .26em; text-transform: uppercase; color: var(--gold-2); }
+.walk-title::before { content: ''; display: block; width: 36px; height: 1px; background: var(--gold); margin-bottom: 14px; }
+.caption { position: fixed; right: 4vw; bottom: 6vh; z-index: 4; pointer-events: none; font-weight: 300; font-size: clamp(22px, 3vw, 46px);
+  letter-spacing: .22em; line-height: 1; text-transform: uppercase; color: #fff; text-shadow: 0 2px 16px rgba(0, 0, 0, .4); animation: capIn 1.4s ease both }
+.caption::before { content: ''; display: block; width: 1.6em; height: 1px; margin: 0 0 .6em auto; background: var(--gold) }
+@keyframes capIn { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+
+/* ---------------------------------------------------------------- CAD space markers */
+.mk { background: var(--glass-2); color: #fff; border-left: 2px solid var(--gold); padding: 4px 8px 5px; border-radius: 2px; white-space: nowrap;
+  display: flex; flex-direction: column; line-height: 1.3; transform: translateY(-50%) }
+.mk b { font-size: 10.5px; font-weight: 500; letter-spacing: .03em }
+.mk span { font-size: 9.5px; color: #d9d0c0; font-variant-numeric: tabular-nums }
+.mk-lift { border-left-color: #8fb3e6 } .mk-lobby { border-left-color: var(--gold) } .mk-shop { border-left-color: #8fcaa6 }
+.mk-drive { border-left-color: #8a8a8a; opacity: .8 } .mk-ramp { border-left-color: #d9a07a } .mk-other { border-left-color: #b7a3d6 }
+.mkdot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); border: 1px solid rgba(0, 0, 0, .5) }
+.mkdot.mk-lift { background: #8fb3e6 } .mkdot.mk-shop { background: #8fcaa6 } .mkdot.mk-drive { background: #8a8a8a } .mkdot.mk-ramp { background: #d9a07a } .mkdot.mk-other { background: #b7a3d6 }
+
+/* ---------------------------------------------------------------- lift */
+.liftpanel { left: auto; right: 18px; bottom: 18px; transform: none; flex-direction: column; gap: 8px; max-width: 320px; align-items: stretch }
+.liftpanel .lt { font-size: 12px; font-weight: 500; letter-spacing: .06em }
+.liftpanel .lh { font-size: 10px; color: var(--mute) }
+.liftpanel .lbtns { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px }
+.liftpanel .lbtns button { padding: 5px 0; font-size: 11px; border-radius: 50%; aspect-ratio: 1; border-color: rgba(200, 169, 106, .4); color: #efe6d4 }
+.liftpanel .lbtns button.here { border-color: var(--gold); color: var(--gold-2) }
+.liftpanel .lbtns button.on { background: var(--gold); color: #17140f }
+
+/* ---------------------------------------------------------------- walk: the amenity you are in (small, top right, never over the view) */
+.amenity { position: fixed; right: 18px; top: 18px; z-index: 5; pointer-events: none; text-align: right; max-width: 300px;
+  padding: 9px 14px 10px; background: var(--glass); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+  border: 1px solid var(--line); border-radius: var(--r); animation: amIn .45s cubic-bezier(.2, .8, .2, 1) both }
+.amenity .sub { font-size: 8.5px; font-weight: 500; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px }
+.amenity .nm { font-size: 14px; font-weight: 400; letter-spacing: .06em; line-height: 1.25; color: #fff }
+.amenity.out { animation: amOut .35s ease both }
+@keyframes amIn { from { opacity: 0; transform: translateY(-6px) } to { opacity: 1; transform: none } }
+@keyframes amOut { from { opacity: 1 } to { opacity: 0 } }
+
+/* ---------------------------------------------------------------- clean view: the model only */
+.app.clean .mk, .app.clean .mkdot, .app.clean .caption, .app.clean .walk-title, .app.clean .amenity, .app.clean .hud, .app.clean .panel, .app.clean .topbar { display: none !important }
+.app.clean:has(canvas)::after { display: none !important }
+.cleanhint { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 6; pointer-events: none; font-size: 10px; font-weight: 500;
+  letter-spacing: .18em; text-transform: uppercase; color: #fff; background: var(--glass-2); padding: 8px 14px; border-radius: var(--r); animation: hintFade 2.2s ease both }
+@keyframes hintFade { 0% { opacity: 0 } 12% { opacity: 1 } 75% { opacity: 1 } 100% { opacity: 0 } }

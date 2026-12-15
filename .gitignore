@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.dwg
+*.dxf
+*.keystore
+*.jks
+android/app/build/
+.env

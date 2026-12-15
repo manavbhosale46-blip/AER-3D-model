@@ -1,0 +1,4 @@
+HDRIs from Poly Haven (https://polyhaven.com), CC0 licence.
+evening.hdr = belfast_sunset_puresky (4k)
+day.hdr     = kloofendal_48d_partly_cloudy_puresky (2k)
+night.hdr   = qwantani_night_puresky (2k)

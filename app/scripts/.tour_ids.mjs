@@ -1,0 +1,1 @@
+export const TOUR=["t_drive","t_foyer","t_lobby","t_lift","t_parking","t_lounge","t_creche","t_spa","t_banquet","t_gym","t_games","t_pool","t_terrace","t_living","t_view","t_bedroom","t_toplobby"]

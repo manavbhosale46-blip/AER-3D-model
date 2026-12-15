@@ -1,0 +1,417 @@
+[
+ {
+  "wing": "B",
+  "title": "OHT LEVEL",
+  "title_pt_mm": [
+   -6959,
+   62890
+  ],
+  "bbox_mm": [
+   -14959,
+   64890,
+   23041,
+   85390
+  ],
+  "render": "renders/B_OHT_LEVEL.png"
+ },
+ {
+  "wing": "B",
+  "title": "TERRACE FLOOR",
+  "title_pt_mm": [
+   -6959,
+   37890
+  ],
+  "bbox_mm": [
+   -14959,
+   39890,
+   23041,
+   60390
+  ],
+  "render": "renders/B_TERRACE_FLOOR.png"
+ },
+ {
+  "wing": "B",
+  "title": "18TH FLOOR",
+  "title_pt_mm": [
+   -6959,
+   12890
+  ],
+  "bbox_mm": [
+   -14959,
+   14890,
+   23041,
+   35390
+  ],
+  "render": "renders/B_18TH_FLOOR.png"
+ },
+ {
+  "wing": "B",
+  "title": "12TH TO 17TH FLOOR",
+  "title_pt_mm": [
+   -6959,
+   -12110
+  ],
+  "bbox_mm": [
+   -14959,
+   -10110,
+   23041,
+   10390
+  ],
+  "render": "renders/B_12TH_TO_17TH_FLOOR.png"
+ },
+ {
+  "wing": "B",
+  "title": "11TH FLOOR PLAN (REFUGE)",
+  "title_pt_mm": [
+   -6959,
+   -37110
+  ],
+  "bbox_mm": [
+   -14959,
+   -35110,
+   23041,
+   -14610
+  ],
+  "render": "renders/B_11TH_FLOOR_PLAN_REFUGE.png"
+ },
+ {
+  "wing": "B",
+  "title": "10TH FLOOR",
+  "title_pt_mm": [
+   -6959,
+   -62110
+  ],
+  "bbox_mm": [
+   -14959,
+   -60110,
+   23041,
+   -39610
+  ],
+  "render": "renders/B_10TH_FLOOR.png"
+ },
+ {
+  "wing": "B",
+  "title": "9TH FLOOR",
+  "title_pt_mm": [
+   -6959,
+   -87110
+  ],
+  "bbox_mm": [
+   -14959,
+   -85110,
+   23041,
+   -64610
+  ],
+  "render": "renders/B_9TH_FLOOR.png"
+ },
+ {
+  "wing": "B",
+  "title": "8TH FLOOR",
+  "title_pt_mm": [
+   -6959,
+   -112110
+  ],
+  "bbox_mm": [
+   -14959,
+   -110110,
+   23041,
+   -89610
+  ],
+  "render": "renders/B_8TH_FLOOR.png"
+ },
+ {
+  "wing": "B",
+  "title": "7TH FLOOR",
+  "title_pt_mm": [
+   -6959,
+   -137110
+  ],
+  "bbox_mm": [
+   -14959,
+   -135110,
+   23041,
+   -114610
+  ],
+  "render": "renders/B_7TH_FLOOR.png"
+ },
+ {
+  "wing": "B",
+  "title": "5TH & 6TH FLOOR",
+  "title_pt_mm": [
+   -6959,
+   -162110
+  ],
+  "bbox_mm": [
+   -14959,
+   -160110,
+   23041,
+   -139610
+  ],
+  "render": "renders/B_5TH_6TH_FLOOR.png"
+ },
+ {
+  "wing": "B",
+  "title": "4TH FLOOR",
+  "title_pt_mm": [
+   -6959,
+   -187110
+  ],
+  "bbox_mm": [
+   -14959,
+   -185110,
+   23041,
+   -164610
+  ],
+  "render": "renders/B_4TH_FLOOR.png"
+ },
+ {
+  "wing": "B",
+  "title": "3RD FLOOR",
+  "title_pt_mm": [
+   -6959,
+   -212110
+  ],
+  "bbox_mm": [
+   -14959,
+   -210110,
+   23041,
+   -189610
+  ],
+  "render": "renders/B_3RD_FLOOR.png"
+ },
+ {
+  "wing": "B",
+  "title": "1ST & 2ND FLOOR",
+  "title_pt_mm": [
+   -6959,
+   -237110
+  ],
+  "bbox_mm": [
+   -14959,
+   -235110,
+   23041,
+   -214610
+  ],
+  "render": "renders/B_1ST_2ND_FLOOR.png"
+ },
+ {
+  "wing": "A",
+  "title": "OHT LEVEL",
+  "title_pt_mm": [
+   33877,
+   12890
+  ],
+  "bbox_mm": [
+   25877,
+   14890,
+   63877,
+   35390
+  ],
+  "render": "renders/A_OHT_LEVEL.png"
+ },
+ {
+  "wing": "A",
+  "title": "TERRACE FLOOR",
+  "title_pt_mm": [
+   33877,
+   -12110
+  ],
+  "bbox_mm": [
+   25877,
+   -10110,
+   63877,
+   10390
+  ],
+  "render": "renders/A_TERRACE_FLOOR.png"
+ },
+ {
+  "wing": "A",
+  "title": "12TH TO 17TH FLOOR",
+  "title_pt_mm": [
+   33877,
+   -37110
+  ],
+  "bbox_mm": [
+   25877,
+   -35110,
+   63877,
+   -14610
+  ],
+  "render": "renders/A_12TH_TO_17TH_FLOOR.png"
+ },
+ {
+  "wing": "A",
+  "title": "11TH FLOOR PLAN (REFUGE)",
+  "title_pt_mm": [
+   33877,
+   -62110
+  ],
+  "bbox_mm": [
+   25877,
+   -60110,
+   63877,
+   -39610
+  ],
+  "render": "renders/A_11TH_FLOOR_PLAN_REFUGE.png"
+ },
+ {
+  "wing": "A",
+  "title": "9TH & 10TH FLOOR",
+  "title_pt_mm": [
+   33877,
+   -87110
+  ],
+  "bbox_mm": [
+   25877,
+   -85110,
+   63877,
+   -64610
+  ],
+  "render": "renders/A_9TH_10TH_FLOOR.png"
+ },
+ {
+  "wing": "A",
+  "title": "8TH FLOOR",
+  "title_pt_mm": [
+   33877,
+   -112110
+  ],
+  "bbox_mm": [
+   25877,
+   -110110,
+   63877,
+   -89610
+  ],
+  "render": "renders/A_8TH_FLOOR.png"
+ },
+ {
+  "wing": "A",
+  "title": "6TH & 7TH FLOOR",
+  "title_pt_mm": [
+   33877,
+   -137110
+  ],
+  "bbox_mm": [
+   25877,
+   -135110,
+   63877,
+   -114610
+  ],
+  "render": "renders/A_6TH_7TH_FLOOR.png"
+ },
+ {
+  "wing": "A",
+  "title": "5TH FLOOR",
+  "title_pt_mm": [
+   33877,
+   -162110
+  ],
+  "bbox_mm": [
+   25877,
+   -160110,
+   63877,
+   -139610
+  ],
+  "render": "renders/A_5TH_FLOOR.png"
+ },
+ {
+  "wing": "A",
+  "title": "4TH FLOOR PLAN (REFUGE)",
+  "title_pt_mm": [
+   33877,
+   -187110
+  ],
+  "bbox_mm": [
+   25877,
+   -185110,
+   63877,
+   -164610
+  ],
+  "render": "renders/A_4TH_FLOOR_PLAN_REFUGE.png"
+ },
+ {
+  "wing": "A",
+  "title": "2ND & 3RD FLOOR",
+  "title_pt_mm": [
+   33877,
+   -212110
+  ],
+  "bbox_mm": [
+   25877,
+   -210110,
+   63877,
+   -189610
+  ],
+  "render": "renders/A_2ND_3RD_FLOOR.png"
+ },
+ {
+  "wing": "A",
+  "title": "1ST FLOOR",
+  "title_pt_mm": [
+   33877,
+   -237110
+  ],
+  "bbox_mm": [
+   25877,
+   -235110,
+   63877,
+   -214610
+  ],
+  "render": "renders/A_1ST_FLOOR.png"
+ },
+ {
+  "wing": "site",
+  "title": "PIT LEVEL",
+  "bbox_mm": [
+   -40000,
+   -591995,
+   90000,
+   -496435
+  ],
+  "render": "renders/site_PIT_LEVEL.png"
+ },
+ {
+  "wing": "site",
+  "title": "GROUND FLOOR",
+  "bbox_mm": [
+   -40000,
+   -491935,
+   90000,
+   -393909
+  ],
+  "render": "renders/site_GROUND_FLOOR.png"
+ },
+ {
+  "wing": "site",
+  "title": "1ST PODIUM FLOOR",
+  "bbox_mm": [
+   -40000,
+   -389409,
+   90000,
+   -343909
+  ],
+  "render": "renders/site_1ST_PODIUM_FLOOR.png"
+ },
+ {
+  "wing": "site",
+  "title": "2ND PODIUM FLOOR",
+  "bbox_mm": [
+   -40000,
+   -339409,
+   90000,
+   -293909
+  ],
+  "render": "renders/site_2ND_PODIUM_FLOOR.png"
+ },
+ {
+  "wing": "site",
+  "title": "3RD PODIUM FLOOR (AMENITY)",
+  "bbox_mm": [
+   -40000,
+   -289409,
+   90000,
+   -264000
+  ],
+  "render": "renders/site_3RD_PODIUM_FLOOR.png"
+ }
+]

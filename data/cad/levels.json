@@ -1,0 +1,247 @@
+{
+ "units": "metres above ground level (+0.00)",
+ "levels": [
+  {
+   "id": "PIT",
+   "name": "Pit level (UG tanks, pump room)",
+   "slab_m": null,
+   "height_m": null,
+   "source": "RAMP WORKING WITH SECTION - 10.08.2026.dwg, both building sections (identical)",
+   "note": "Level not written on the sections; ask before modelling depth"
+  },
+  {
+   "id": "GF",
+   "name": "Ground / stilt",
+   "slab_m": 0.0,
+   "height_m": 5.25,
+   "source": "RAMP WORKING WITH SECTION - 10.08.2026.dwg, both building sections (identical)"
+  },
+  {
+   "id": "POD1",
+   "name": "1st podium (parking)",
+   "slab_m": 5.25,
+   "height_m": 3.0,
+   "source": "RAMP WORKING WITH SECTION - 10.08.2026.dwg, both building sections (identical)"
+  },
+  {
+   "id": "POD2",
+   "name": "2nd podium (parking)",
+   "slab_m": 8.25,
+   "height_m": 4.8,
+   "source": "RAMP WORKING WITH SECTION - 10.08.2026.dwg, both building sections (identical)"
+  },
+  {
+   "id": "POD3",
+   "name": "3rd podium amenity floor",
+   "slab_m": 13.05,
+   "height_m": 2.9,
+   "source": "RAMP WORKING WITH SECTION - 10.08.2026.dwg, both building sections (identical)",
+   "note": "Amenity open space (L.O.S.) at +12.45, i.e. 0.60 m sunk below the +13.05 floor"
+  },
+  {
+   "id": "F1",
+   "name": "1st floor",
+   "slab_m": 15.95,
+   "height_m": 3.0,
+   "source": "RAMP WORKING WITH SECTION - 10.08.2026.dwg, both building sections (identical)"
+  },
+  {
+   "id": "F2",
+   "name": "2nd floor",
+   "slab_m": 18.95,
+   "height_m": 3.0,
+   "source": "RAMP WORKING WITH SECTION - 10.08.2026.dwg, both building sections (identical)"
+  },
+  {
+   "id": "F3",
+   "name": "3rd floor",
+   "slab_m": 21.95,
+   "height_m": 3.0,
+   "source": "RAMP WORKING WITH SECTION - 10.08.2026.dwg, both building sections (identical)"
+  },
+  {
+   "id": "F4",
+   "name": "4th floor",
+   "slab_m": 24.95,
+   "height_m": 3.0,
+   "source": "RAMP WORKING WITH SECTION - 10.08.2026.dwg, both building sections (identical)"
+  },
+  {
+   "id": "F5",
+   "name": "5th floor",
+   "slab_m": 27.95,
+   "height_m": 3.0,
+   "source": "RAMP WORKING WITH SECTION - 10.08.2026.dwg, both building sections (identical)"
+  },
+  {
+   "id": "F6",
+   "name": "6th floor",
+   "slab_m": 30.95,
+   "height_m": 3.0,
+   "source": "RAMP WORKING WITH SECTION - 10.08.2026.dwg, both building sections (identical)"
+  },
+  {
+   "id": "F7",
+   "name": "7th floor",
+   "slab_m": 33.95,
+   "height_m": 3.0,
+   "source": "RAMP WORKING WITH SECTION - 10.08.2026.dwg, both building sections (identical)"
+  },
+  {
+   "id": "F8",
+   "name": "8th floor",
+   "slab_m": 36.95,
+   "height_m": 3.0,
+   "source": "RAMP WORKING WITH SECTION - 10.08.2026.dwg, both building sections (identical)"
+  },
+  {
+   "id": "F9",
+   "name": "9th floor",
+   "slab_m": 39.95,
+   "height_m": 3.0,
+   "source": "RAMP WORKING WITH SECTION - 10.08.2026.dwg, both building sections (identical)"
+  },
+  {
+   "id": "F10",
+   "name": "10th floor",
+   "slab_m": 42.95,
+   "height_m": 3.0,
+   "source": "RAMP WORKING WITH SECTION - 10.08.2026.dwg, both building sections (identical)"
+  },
+  {
+   "id": "F11",
+   "name": "11th floor",
+   "slab_m": 45.95,
+   "height_m": 3.0,
+   "source": "RAMP WORKING WITH SECTION - 10.08.2026.dwg, both building sections (identical)"
+  },
+  {
+   "id": "F12",
+   "name": "12th floor",
+   "slab_m": 48.95,
+   "height_m": 3.0,
+   "source": "RAMP WORKING WITH SECTION - 10.08.2026.dwg, both building sections (identical)"
+  },
+  {
+   "id": "F13",
+   "name": "13th floor",
+   "slab_m": 51.95,
+   "height_m": 3.0,
+   "source": "RAMP WORKING WITH SECTION - 10.08.2026.dwg, both building sections (identical)"
+  },
+  {
+   "id": "F14",
+   "name": "14th floor",
+   "slab_m": 54.95,
+   "height_m": 3.0,
+   "source": "RAMP WORKING WITH SECTION - 10.08.2026.dwg, both building sections (identical)"
+  },
+  {
+   "id": "F15",
+   "name": "15th floor",
+   "slab_m": 57.95,
+   "height_m": 3.0,
+   "source": "RAMP WORKING WITH SECTION - 10.08.2026.dwg, both building sections (identical)"
+  },
+  {
+   "id": "F16",
+   "name": "16th floor",
+   "slab_m": 60.95,
+   "height_m": 3.0,
+   "source": "RAMP WORKING WITH SECTION - 10.08.2026.dwg, both building sections (identical)"
+  },
+  {
+   "id": "F17",
+   "name": "17th floor",
+   "slab_m": 63.95,
+   "height_m": 3.0,
+   "source": "RAMP WORKING WITH SECTION - 10.08.2026.dwg, both building sections (identical)"
+  },
+  {
+   "id": "F18",
+   "name": "18th floor (Wing B only, part floor)",
+   "slab_m": 66.95,
+   "height_m": 3.0,
+   "source": "ALL FLOOR PLANS furniture sign-off 19.08.2026",
+   "note": "UNCONFIRMED: sections show terrace at +66.95, asked Manav"
+  },
+  {
+   "id": "TER",
+   "name": "Terrace",
+   "slab_m": 66.95,
+   "height_m": 2.0,
+   "source": "RAMP WORKING WITH SECTION - 10.08.2026.dwg, both building sections (identical)",
+   "note": "Parapet top +68.95"
+  },
+  {
+   "id": "OHT",
+   "name": "OHT and lift machine room",
+   "slab_m": 69.35,
+   "height_m": 3.6,
+   "source": "RAMP WORKING WITH SECTION - 10.08.2026.dwg, both building sections (identical)",
+   "note": "Top +72.95"
+  }
+ ],
+ "refuge": {
+  "A": [
+   "F4",
+   "F11"
+  ],
+  "B": [
+   "F11"
+  ]
+ },
+ "plan_for_level": {
+  "A": {
+   "F1": "1ST FLOOR",
+   "F2": "2ND & 3RD FLOOR",
+   "F3": "2ND & 3RD FLOOR",
+   "F4": "4TH FLOOR PLAN (REFUGE)",
+   "F5": "5TH FLOOR",
+   "F6": "6TH & 7TH FLOOR",
+   "F7": "6TH & 7TH FLOOR",
+   "F8": "8TH FLOOR",
+   "F9": "9TH & 10TH FLOOR",
+   "F10": "9TH & 10TH FLOOR",
+   "F11": "11TH FLOOR PLAN (REFUGE)",
+   "F12": "12TH TO 17TH FLOOR",
+   "F13": "12TH TO 17TH FLOOR",
+   "F14": "12TH TO 17TH FLOOR",
+   "F15": "12TH TO 17TH FLOOR",
+   "F16": "12TH TO 17TH FLOOR",
+   "F17": "12TH TO 17TH FLOOR",
+   "TER": "TERRACE FLOOR",
+   "OHT": "OHT LEVEL"
+  },
+  "B": {
+   "F1": "1ST & 2ND FLOOR",
+   "F2": "1ST & 2ND FLOOR",
+   "F3": "3RD FLOOR",
+   "F4": "4TH FLOOR",
+   "F5": "5TH & 6TH FLOOR",
+   "F6": "5TH & 6TH FLOOR",
+   "F7": "7TH FLOOR",
+   "F8": "8TH FLOOR",
+   "F9": "9TH FLOOR",
+   "F10": "10TH FLOOR",
+   "F11": "11TH FLOOR PLAN (REFUGE)",
+   "F12": "12TH TO 17TH FLOOR",
+   "F13": "12TH TO 17TH FLOOR",
+   "F14": "12TH TO 17TH FLOOR",
+   "F15": "12TH TO 17TH FLOOR",
+   "F16": "12TH TO 17TH FLOOR",
+   "F17": "12TH TO 17TH FLOOR",
+   "F18": "18TH FLOOR",
+   "TER": "TERRACE FLOOR",
+   "OHT": "OHT LEVEL"
+  },
+  "site": {
+   "PIT": "PIT LEVEL",
+   "GF": "GROUND FLOOR",
+   "POD1": "1ST PODIUM FLOOR",
+   "POD2": "2ND PODIUM FLOOR",
+   "POD3": "3RD PODIUM FLOOR (AMENITY)"
+  }
+ },
+ "plans_source": "20260819_ALL FLOOR PLANS_FURNITURE COMMENTS - Signoff Copy for furniture.dwg (mm); see plan_index.json"
+}
