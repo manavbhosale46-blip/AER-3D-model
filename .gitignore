@@ -6,3 +6,4 @@ dist/
 *.jks
 android/app/build/
 .env
+preview/model.json

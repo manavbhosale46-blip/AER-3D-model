@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AER 3D model: progress preview</title>
+<meta name="claude:search" content="Work-in-progress 3D preview of a two-wing residential tower, built from CAD floor plans. Orbit the model, cut it floor by floor, isolate a wing and see each floor's furniture layout from above. Dark architectural viewer with a levels chart and a list of what is built and what is still to come.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef2f4,#0f1418);--panel:light-dark(#ffffff,#172027);--ink:light-dark(#13202a,#e8eef2);--mute:light-dark(#5b6b76,#93a3ae);--acc:#e0763a;--line:light-dark(#d6dee3,#26323b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter",system-ui,sans-serif;overflow-x:clip}
+header{padding:20px 20px 8px;max-width:1240px;margin:auto}
+h1{font:600 clamp(30px,5vw,46px)/1.05 "Space Grotesk","Inter",sans-serif;margin:0 0 6px}
+header p{margin:0;color:var(--mute);max-width:70ch}
+.stage{position:relative;height:min(68vh,720px);background:#0b1014}
+#view{width:100%;height:100%;display:block}
+.bar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:rgba(12,18,23,.82);color:#e8eef2;padding:10px 12px;border-radius:10px}
+.bar label{font-size:14px;display:flex;gap:8px;align-items:center}
+.bar input[type=range]{width:min(320px,60vw);accent-color:var(--acc)}
+button,select{font:inherit;font-size:14px;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid #33414b;background:#1b252d;color:#e8eef2;cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#111}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+#cutlbl{min-width:12ch;font-weight:600}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:#cfd8de}
+main{max-width:1240px;margin:auto;padding:24px 20px 48px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+h2{font:600 22px/1.2 "Space Grotesk","Inter",sans-serif;margin:0 0 12px}
+.lv{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.5em;gap:2px 10px;font-size:13px;align-items:center}
+.lv span:nth-child(3n){text-align:end;color:var(--mute);font-variant-numeric:tabular-nums}
+.lv i{display:block;height:10px;background:var(--line);border-radius:2px}
+.lv i b{display:block;height:100%;background:var(--acc);border-radius:2px}
+ul{margin:0;padding-left:1.1em}li{margin:4px 0}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.done li::marker{content:"✓  ";color:#3aa76d}.todo li::marker{content:"○  ";color:var(--mute)}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+</head>
+<body>
+<header>
+<h1>AER: both wings rebuilt from the CAD plans</h1>
+<p>Progress preview for H. Rishabraj sales. Every wall, window and furniture outline here comes straight from the 19 Aug 2026 furniture sign-off drawing, stacked at the levels on the building sections. Finishes, landscape and furnished 3D models come next.</p>
+</header>
+<div class="stage">
+<canvas id="view" aria-label="3D model of the two wings and podium"></canvas>
+<div class="load" id="load">Loading model…</div>
+<div class="bar">
+<label>Floor cut <input id="cut" type="range" min="0" max="100" value="100"></label><span id="cutlbl">All floors</span>
+<select id="wing" aria-label="Wings shown"><option value="AB">Both wings</option><option value="A">Wing A only</option><option value="B">Wing B only</option></select>
+<button id="iso" aria-pressed="false">Isolate cut floor</button>
+<button id="top" aria-pressed="false">Plan view</button>
+<button id="furn" aria-pressed="true">Furniture on cut floor</button>
+</div>
+</div>
+<main>
+<section>
+<h2>Levels read from the sections</h2>
+<div class="lv" id="lv"></div>
+<p class="note">Metres above ground level. Wing B's part 18th floor sits at +66.95, where Wing A has its terrace. Wing B's terrace at +69.95 is assumed, as it isn't on the sections.</p>
+</section>
+<section>
+<h2>Built so far</h2>
+<ul class="done">
+<li>All 4 DWGs read; project, levels and plan sheets identified</li>
+<li>29 floor plans located and aligned to one site grid (matched on the columns)</li>
+<li>Walls, columns, windows, stairs and slab edges for every floor of both wings, plus ground, podiums and pit</li>
+<li>Furniture layouts from the sign-off on the 12th to 17th and 18th floors, and parking on the podiums, shown as plan lines</li>
+<li>Private repo AER-3D-model set up with the CAD data and extraction scripts</li>
+</ul>
+<h2 style="margin-top:18px">Next</h2>
+<ul class="todo">
+<li>Solid walls with door and window openings, real slabs and façade</li>
+<li>18 Aug ramp and the approved 3rd landscape concept on the amenity deck</li>
+<li>Furniture as real 3D models, PBR finishes, HDRI sky, day, dusk and night</li>
+<li>Guided tour, walk mode, TV mode, video and Android TV app</li>
+</ul>
+<p class="note">Still needed from you: elevations, site plan with neighbours, material schedule, unit carpet areas, logo and fonts, RERA number and disclaimer text.</p>
+</section>
+</main>
+<script type="module">
+{
+const THREE = await import('three');
+const { OrbitControls } = await import('./lib/OrbitControls.js');
+const res = await fetch('model.json'); const M = await res.json();
+const lvById = Object.fromEntries(M.levels.map(l => [l.id, l]));
+// level stack: [wing, levelId, slab, height, planKey]
+const stack = [];
+const site = M.plan_for_level.site;
+const siteLv = {PIT:[-3.0,3.0],GF:[0,5.25],POD1:[5.25,3.0],POD2:[8.25,4.8],POD3:[13.05,2.9]};
+for (const [id, t] of Object.entries(site)) stack.push({wing:'S', id, name: lvById[id].name, y: siteLv[id][0], h: siteLv[id][1], key: 'site:' + t});
+for (const w of ['A','B']) for (const [id, t] of Object.entries(M.plan_for_level[w])) {
+  const l = lvById[id]; let y = l.slab_m, h = l.height_m;
+  if (w === 'B' && id === 'TER') y = 69.95;
+  if (id === 'OHT') { y = (w === 'B' ? 72.35 : 69.35); h = 3.6; }
+  stack.push({wing: w, id, name: `Wing ${w}: ${l.name.replace(' (Wing B only, part floor)','')}`, y, h, key: `${w}:${t}`});
+}
+stack.sort((a,b) => a.y - b.y || a.wing.localeCompare(b.wing));
+
+// levels chart
+const lvEl = document.getElementById('lv'); const top = 76;
+lvEl.innerHTML = M.levels.filter(l => l.slab_m != null).slice().reverse().map(l =>
+  `<span>${l.name.replace(' (Wing B only, part floor)', ' (Wing B)')}</span><i><b style="width:${(l.slab_m/top*100).toFixed(1)}%"></b></i><span>+${l.slab_m.toFixed(2)}</span>`).join('');
+
+const canvas = document.getElementById('view');
+const renderer = new THREE.WebGLRenderer({canvas, antialias: true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b1014);
+scene.fog = new THREE.Fog(0x0b1014, 180, 420);
+const cam = new THREE.PerspectiveCamera(40, 1, 0.5, 2000);
+cam.position.set(-70, 75, 95);
+const ctl = new OrbitControls(cam, canvas); ctl.target.set(0, 28, 0); ctl.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xdfe8ee, 0x30363a, 1.1));
+const sun = new THREE.DirectionalLight(0xfff1dd, 1.6); sun.position.set(-60, 120, 40); scene.add(sun);
+
+const mats = {
+  wall: new THREE.MeshLambertMaterial({color: 0xe9e4db, side: THREE.DoubleSide}),
+  wallS: new THREE.MeshLambertMaterial({color: 0xb9c0c4, side: THREE.DoubleSide}),
+  glass: new THREE.MeshLambertMaterial({color: 0x7fb6d6, transparent: true, opacity: .45, side: THREE.DoubleSide, depthWrite: false}),
+  slab: new THREE.MeshLambertMaterial({color: 0x8d969b}),
+  furn: new THREE.LineBasicMaterial({color: 0xe0763a}),
+  stair: new THREE.LineBasicMaterial({color: 0xcfd8de}),
+  plot: new THREE.LineBasicMaterial({color: 0x5fd08a}),
+};
+const cache = {};
+function quads(arr, h) {
+  const n = arr.length / 4, pos = new Float32Array(n * 18); let k = 0;
+  for (let i = 0; i < arr.length; i += 4) {
+    const [x1, z1, x2, z2] = [arr[i], arr[i+1], arr[i+2], arr[i+3]];
+    pos.set([x1,0,z1, x2,0,z2, x2,h,z2, x1,0,z1, x2,h,z2, x1,h,z1], k); k += 18;
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.computeVertexNormals(); return g;
+}
+function lines(arr, y) {
+  const n = arr.length / 4, pos = new Float32Array(n * 6);
+  for (let i = 0, k = 0; i < arr.length; i += 4, k += 6) pos.set([arr[i], y, arr[i+1], arr[i+2], y, arr[i+3]], k);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); return g;
+}
+function slabGeo(poly) {
+  if (!poly || poly.length < 3) return null;
+  const s = new THREE.Shape(poly.map(([x, z]) => new THREE.Vector2(x, -z)));
+  const g = new THREE.ExtrudeGeometry(s, {depth: .2, bevelEnabled: false}); g.rotateX(-Math.PI / 2); g.translate(0, -.2, 0); return g;
+}
+function geos(key, h) {
+  const ck = key + '|' + h; if (cache[ck]) return cache[ck];
+  const p = M.plans[key] || {};
+  return cache[ck] = {
+    wall: p.wall ? quads(p.wall, h) : null, glass: p.glass ? quads(p.glass, h * .75) : null,
+    slab: slabGeo(p.slab), stair: p.stair ? lines(p.stair, .03) : null,
+    furn: p.furn ? lines(p.furn, .05) : null, plot: p.plot ? lines(p.plot, .05) : null };
+}
+const groups = stack.map(L => {
+  const G = new THREE.Group(); G.position.y = L.y; const g = geos(L.key, L.h);
+  if (g.wall) G.add(new THREE.Mesh(g.wall, L.wing === 'S' ? mats.wallS : mats.wall));
+  if (g.glass) { const m = new THREE.Mesh(g.glass, mats.glass); m.position.y = L.h * .12; G.add(m); }
+  if (g.slab) G.add(new THREE.Mesh(g.slab, mats.slab));
+  if (g.stair) G.add(new THREE.LineSegments(g.stair, mats.stair));
+  if (g.plot && L.id === 'GF') G.add(new THREE.LineSegments(g.plot, mats.plot));
+  if (g.furn) { const f = new THREE.LineSegments(g.furn, mats.furn); f.userData.furn = true; G.add(f); }
+  scene.add(G); return {L, G};
+});
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.MeshLambertMaterial({color: 0x1a2328}));
+ground.rotation.x = -Math.PI / 2; ground.position.y = -.25; scene.add(ground);
+
+const cut = document.getElementById('cut'), lbl = document.getElementById('cutlbl'), wingSel = document.getElementById('wing');
+const isoB = document.getElementById('iso'), topB = document.getElementById('top'), furnB = document.getElementById('furn');
+const tiers = [...new Set(stack.map(s => s.y))].sort((a, b) => a - b);
+cut.max = tiers.length - 1; cut.value = tiers.length - 1;
+function update() {
+  const i = +cut.value, y = tiers[i], all = i === tiers.length - 1;
+  const here = stack.filter(s => s.y === y && (wingSel.value.includes(s.wing) || s.wing === 'S'));
+  lbl.textContent = all ? 'All floors' : (here[0] ? here[0].name.replace(/^Wing [AB]: /, '') : '') + ` +${y.toFixed(2)}`;
+  const iso = isoB.getAttribute('aria-pressed') === 'true', fur = furnB.getAttribute('aria-pressed') === 'true';
+  for (const {L, G} of groups) {
+    const wingOk = L.wing === 'S' || wingSel.value.includes(L.wing);
+    G.visible = wingOk && (iso && !all ? L.y === y : L.y <= y);
+    for (const c of G.children) if (c.userData.furn) c.visible = fur && (L.y === y || all && false);
+  }
+}
+for (const el of [cut, wingSel]) el.addEventListener('input', () => { update(); if (topB.getAttribute('aria-pressed') === 'true') frameTop(); });
+for (const b of [isoB, furnB]) b.addEventListener('click', () => { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); update(); });
+function frameTop() {
+  const box = new THREE.Box3();
+  for (const {L, G} of groups) if (G.visible && L.wing !== 'S') box.expandByObject(G);
+  if (box.isEmpty()) for (const {G} of groups) if (G.visible) box.expandByObject(G);
+  const c = box.getCenter(new THREE.Vector3()), sz = box.getSize(new THREE.Vector3());
+  const y = box.max.y, d = Math.max(sz.x, sz.z) / (2 * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2))) * Math.max(1, 1 / cam.aspect) * 1.15;
+  cam.position.set(c.x, y + d, c.z + 0.01); ctl.target.set(c.x, y - 1, c.z);
+}
+topB.addEventListener('click', () => {
+  const on = topB.getAttribute('aria-pressed') !== 'true'; topB.setAttribute('aria-pressed', on);
+  if (on) { if (isoB.getAttribute('aria-pressed') !== 'true') { isoB.setAttribute('aria-pressed', 'true'); update(); } frameTop(); }
+  else { cam.position.set(-70, 75, 95); ctl.target.set(0, 28, 0); }
+});
+// start on a typical floor cut so the furniture shows
+cut.value = tiers.indexOf(stack.find(s => s.id === 'F12').y); update();
+function size() { const r = canvas.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix(); }
+new ResizeObserver(size).observe(canvas); size();
+document.getElementById('load').remove();
+renderer.setAnimationLoop(() => { ctl.update(); renderer.render(scene, cam); });
+window.__ready = true;
+}
+</script>
+</body>
+</html>

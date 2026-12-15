@@ -12,3 +12,9 @@ Redevelopment of Raj Nandan C.H.S. Ltd., Borivali (E), Mumbai. Wings A and B.
 - `android/`: Android TV wrapper (Capacitor), to come.
 
 DWG files are not committed.
+
+## Progress preview
+
+`preview/` is the first 3D preview built straight from the CAD (walls, windows, slabs, furniture lines).
+Rebuild its data with `python3 scripts/cad/build_model.py <furniture>.geo.json.gz data/cad/plan_index.json data/cad/levels.json preview/model.json`
+(model.json is generated, ~6 MB, not committed). Serve `preview/` with any static server.
