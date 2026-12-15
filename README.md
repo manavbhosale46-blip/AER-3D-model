@@ -1,4 +1,4 @@
-# Raj Nandan: 3D walkthrough
+# AER by H. Rishabraj: 3D walkthrough
 
 H. Rishabraj internal material. Confidential. Do not share publicly without approval.
 

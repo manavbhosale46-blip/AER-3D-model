@@ -163,7 +163,7 @@
    "slab_m": 66.95,
    "height_m": 3.0,
    "source": "ALL FLOOR PLANS furniture sign-off 19.08.2026",
-   "note": "UNCONFIRMED: sections show terrace at +66.95, asked Manav"
+   "note": "Manav 15 Dec: the two wings differ. Wing B has this part floor at +66.95; Wing A has its terrace at +66.95"
   },
   {
    "id": "TER",
@@ -171,7 +171,7 @@
    "slab_m": 66.95,
    "height_m": 2.0,
    "source": "RAMP WORKING WITH SECTION - 10.08.2026.dwg, both building sections (identical)",
-   "note": "Parapet top +68.95"
+   "note": "Parapet top +68.95. Wing A at +66.95; Wing B terrace assumed one floor up at +69.95 (not on the sections)"
   },
   {
    "id": "OHT",
@@ -243,5 +243,11 @@
    "POD3": "3RD PODIUM FLOOR (AMENITY)"
   }
  },
- "plans_source": "20260819_ALL FLOOR PLANS_FURNITURE COMMENTS - Signoff Copy for furniture.dwg (mm); see plan_index.json"
+ "plans_source": "20260819_ALL FLOOR PLANS_FURNITURE COMMENTS - Signoff Copy for furniture.dwg (mm); see plan_index.json",
+ "project": {
+  "sales_name": "AER",
+  "developer": "H. Rishabraj",
+  "society": "Raj Nandan C.H.S. Ltd.",
+  "location": "Rajendra Nagar, Borivali (E), Mumbai 400066"
+ }
 }
